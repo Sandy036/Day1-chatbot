@@ -104,7 +104,8 @@ jobs:
 
           # Build the remote command.
           REMOTE_COMMAND="printf '%s' '${SCRIPT_B64}' | base64 -d > /tmp/shopease-deploy.sh && chmod 700 /tmp/shopease-deploy.sh && sudo bash /tmp/shopease-deploy.sh '${COMMIT_SHA}'; RESULT=\$?; sudo rm -f /tmp/shopease-deploy.sh; exit \$RESULT"
-
+          # Export the variable so Python can read it.
+          export REMOTE_COMMAND
           # Create an AWS CLI JSON parameter file safely.
           python3 -c 'import json,os; json.dump({"commands":[os.environ["REMOTE_COMMAND"]]},open("/tmp/ssm-parameters.json","w"))'
 
