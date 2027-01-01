@@ -1,3 +1,6 @@
 streamlit>=1.35
 groq>=0.9
 python-dotenv>=1.0
+msgpack>=1.2.3
+setuptools>=78.1.1
+urllib3>=2.8.0
